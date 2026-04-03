@@ -25,6 +25,7 @@ const footerLinks: FooterSection[] = [
       { title: 'Como Funciona', href: '#cta-final' },
       { title: 'Fundadores', href: '#hero' },
       { title: 'FAQ', href: '#hero' },
+      { title: 'Blog', href: '/blog' },
     ],
   },
   {

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { blogArticles } from '@/data/blog-articles'
 import { HoverBorderGradient } from '@/components/ui/hover-border-gradient'
 import { FooterSection } from '@/components/ui/footer-section'
 import { HeroSection } from '@/components/ui/hero-section'
@@ -22,6 +24,8 @@ import {
   Megaphone,
   Rocket,
   Quote,
+  Clock,
+  BookOpen,
 } from 'lucide-react'
 
 /* ──────────────────────────────────────────────
@@ -129,12 +133,20 @@ function Navbar({ onOpenModal }: { onOpenModal: () => void }) {
             <a href="#hero" className="font-heading text-xl font-bold text-white">
               Venom<span className="text-[#c8e64c]">W</span>
             </a>
-            <button
-              onClick={onOpenModal}
-              className="rounded-full bg-[#c8e64c] px-5 py-2 text-sm font-semibold text-[#0a0a08] transition hover:brightness-110"
-            >
-              Agendar Call
-            </button>
+            <div className="flex items-center gap-6">
+              <Link
+                to="/blog"
+                className="text-sm font-medium text-[#8a8a7e] transition hover:text-white"
+              >
+                Blog
+              </Link>
+              <button
+                onClick={onOpenModal}
+                className="rounded-full bg-[#c8e64c] px-5 py-2 text-sm font-semibold text-[#0a0a08] transition hover:brightness-110"
+              >
+                Agendar Call
+              </button>
+            </div>
           </div>
         </motion.nav>
       )}
@@ -745,6 +757,91 @@ function Aviso({ onOpenModal }: { onOpenModal: () => void }) {
 }
 
 /* ──────────────────────────────────────────────
+   Seção Blog
+   ────────────────────────────────────────────── */
+
+function BlogSection() {
+  const articles = blogArticles.slice(0, 3)
+
+  return (
+    <Section id="blog" className="bg-[#0a0a08]">
+      <div className="mx-auto mb-16 max-w-3xl text-center">
+        <motion.p variants={fadeUp} className="mb-3 text-sm font-medium tracking-widest uppercase text-[#c8e64c]">
+          Blog
+        </motion.p>
+        <motion.h2
+          variants={fadeUp}
+          className="font-heading text-4xl font-bold text-white md:text-6xl"
+        >
+          Artigos & <span className="text-[#c8e64c]">Insights</span>
+        </motion.h2>
+        <motion.p variants={fadeUp} className="mt-4 text-lg text-[#8a8a7e]">
+          O que pensamos sobre tecnologia, SaaS e o futuro do mercado digital.
+        </motion.p>
+      </div>
+
+      <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+        {articles.map((article, i) => (
+          <motion.div
+            key={article.slug}
+            variants={{
+              hidden: { opacity: 0, y: 40 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.6, delay: i * 0.15 },
+              },
+            }}
+          >
+            <Link
+              to={`/blog/${article.slug}`}
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#333330] bg-[#1a1a17]/50 transition-all duration-300 hover:border-[#c8e64c]/20 hover:bg-[#1a1a17]"
+            >
+              {/* Cover */}
+              <div className="relative flex h-40 items-center justify-center bg-gradient-to-br from-[#c8e64c]/8 to-transparent">
+                <BookOpen className="h-10 w-10 text-[#c8e64c]/20" />
+                <div className="absolute top-3 left-3">
+                  <span className="rounded-full bg-[#c8e64c]/15 px-2.5 py-0.5 text-xs font-medium text-[#c8e64c]">
+                    {article.category}
+                  </span>
+                </div>
+              </div>
+              {/* Content */}
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="font-heading text-base font-bold leading-snug text-white transition-colors group-hover:text-[#c8e64c]">
+                  {article.title}
+                </h3>
+                <p className="mt-3 line-clamp-2 flex-1 text-sm text-[#8a8a7e]">{article.excerpt}</p>
+                <div className="mt-4 flex items-center gap-3 text-xs text-[#8a8a7e]">
+                  <span className="flex items-center gap-1">
+                    <Clock className="h-3 w-3" />
+                    {article.readingTime} min
+                  </span>
+                </div>
+                <div className="mt-3 flex items-center gap-1 text-xs font-medium text-[#c8e64c]">
+                  Ler artigo
+                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+                </div>
+              </div>
+            </Link>
+          </motion.div>
+        ))}
+      </div>
+
+      <motion.div variants={fadeUp} className="mt-10 text-center">
+        <Link
+          to="/blog"
+          className="inline-flex items-center gap-2 rounded-full border border-[#c8e64c]/30 bg-[#c8e64c]/10 px-6 py-3 text-sm font-semibold text-[#c8e64c] transition hover:bg-[#c8e64c]/20"
+        >
+          Ver todos os artigos
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      </motion.div>
+    </Section>
+  )
+}
+
+/* ──────────────────────────────────────────────
    FAQ
    ────────────────────────────────────────────── */
 
@@ -1059,6 +1156,9 @@ export function LandingPage() {
       <Hub />
       <GlowDivider />
       <Aviso onOpenModal={() => setModalOpen(true)} />
+      <GlowDivider />
+      <BlogSection />
+      <GlowDivider />
       <FAQ />
       <CTAFinal onOpenModal={() => setModalOpen(true)} />
       <FooterSection />
